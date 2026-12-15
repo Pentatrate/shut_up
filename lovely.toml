@@ -84,15 +84,6 @@ position = "at"
 target = "lib/loc.lua"
 times = 1
 
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''log(nullsReplaced .. ' nulls replaced')'''
-payload = '''-- log(nullsReplaced .. ' nulls replaced')'''
-position = "at"
-target = "lib/loc.lua"
-times = 1
-
 # Loading ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
 [[patches]]
 [patches.pattern]
@@ -101,24 +92,6 @@ pattern = '''log('!!!!!!!reloading custom costumes!!!!!!!!')'''
 payload = '''-- log('!!!!!!!reloading custom costumes!!!!!!!!')'''
 position = "at"
 target = "obj/Player.lua"
-times = 1
-
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''log('loading costume '.. name)'''
-payload = '''-- log('loading costume '.. name)'''
-position = "at"
-target = "obj/Player.lua"
-times = 2
-
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''log("made entity ".. name .." from " ..fname)'''
-payload = '''-- log("made entity ".. name .." from " ..fname)'''
-position = "at"
-target = "lib/entityman.lua"
 times = 1
 
 [[patches]]
@@ -139,15 +112,6 @@ position = "before"
 target = "lib/basestate.lua"
 times = 1
 
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''log('loaded event "'..info.name..'" ('..info.event..eType..')')'''
-payload = '''-- log('loaded event "'..info.name..'" ('..info.event..eType..')')'''
-position = "at"
-target = "obj/GameManager.lua"
-times = 1
-
 # Loading custom events ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
 [[patches]]
 [patches.pattern]
@@ -155,28 +119,10 @@ match_indent = true
 pattern = '''findFiles('levelformat/events')'''
 payload = '''log:setEnvironment("BBP_silent")'''
 position = "after"
-target = "obj/GameManager.lua"
-times = 1
-
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''for i,v in ipairs(eList) do'''
-payload = '''log:setEnvironment()'''
-position = "before"
-target = "obj/GameManager.lua"
+target = "obj/Event.lua"
 times = 1
 
 # Play level ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''log('ran ' .. oLTotal .. ' events')'''
-payload = '''-- log('ran ' .. oLTotal .. ' events')'''
-position = "at"
-target = "obj/GameManager.lua"
-times = 1
-
 [[patches]]
 [patches.pattern]
 match_indent = true
@@ -231,16 +177,6 @@ position = "at"
 target = "lib/logging.lua"
 times = 1
 
-# Deco ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''print('id is ' .. id)'''
-payload = '''-- print('id is ' .. id)'''
-position = "at"
-target = "levelformat/events/Vfx/Deco/deco.lua"
-times = 1
-
 # Text ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
 [[patches]]
 [patches.pattern]
@@ -276,15 +212,6 @@ times = 1
 match_indent = true
 pattern = '''log('Variant not found! ' .. (variantname or '') .. ' ' .. (menuItem.name or ''),'warning')'''
 payload = '''-- log('Variant not found! ' .. (variantname or '') .. ' ' .. (menuItem.name or ''),'warning')'''
-position = "at"
-target = "states/SongSelect.lua"
-times = 1
-
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''log('sanitized name "' .. menuItem.name .. '" to "' .. sanitizedName .. '"')'''
-payload = '''-- log('sanitized name "' .. menuItem.name .. '" to "' .. sanitizedName .. '"')'''
 position = "at"
 target = "states/SongSelect.lua"
 times = 1
