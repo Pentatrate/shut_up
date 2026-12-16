@@ -88,15 +88,6 @@ times = 1
 [[patches]]
 [patches.pattern]
 match_indent = true
-pattern = '''log('!!!!!!!reloading custom costumes!!!!!!!!')'''
-payload = '''-- log('!!!!!!!reloading custom costumes!!!!!!!!')'''
-position = "at"
-target = "obj/Player.lua"
-times = 1
-
-[[patches]]
-[patches.pattern]
-match_indent = true
 pattern = '''function basestate.load(name)'''
 payload = '''
 do
@@ -112,6 +103,25 @@ position = "before"
 target = "lib/basestate.lua"
 times = 1
 
+# Loading custom costumes ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''log('!!!!!!!reloading custom costumes!!!!!!!!')'''
+payload = '''-- log('!!!!!!!reloading custom costumes!!!!!!!!')'''
+position = "at"
+target = "obj/Player.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''log('loading custom costume '.. name)'''
+payload = '''-- log('loading custom costume '.. name)'''
+position = "at"
+target = "obj/Player.lua"
+times = 1
+
 # Loading custom events ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
 [[patches]]
 [patches.pattern]
@@ -120,6 +130,25 @@ pattern = '''findFiles('levelformat/events')'''
 payload = '''log:setEnvironment("BBP_silent")'''
 position = "after"
 target = "obj/Event.lua"
+times = 1
+
+# Loading levels ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''log('Loading a level with hidden variants!')'''
+payload = '''-- log('Loading a level with hidden variants!')'''
+position = "at"
+target = "obj/LevelManager.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''log('Hid variant ' .. hidden .. ' for level ' .. filename)'''
+payload = '''-- log('Hid variant ' .. hidden .. ' for level ' .. filename)'''
+position = "at"
+target = "obj/LevelManager.lua"
 times = 1
 
 # Play level ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
@@ -201,6 +230,15 @@ times = 1
 [[patches]]
 [patches.pattern]
 match_indent = true
+pattern = '''print('found modded fish ' .. (k or '???'))'''
+payload = '''-- print('found modded fish ' .. (k or '???'))'''
+position = "at"
+target = "states/SongSelect.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
 pattern = '''log('level has ' .. #menuItem.variants .. ' variants')'''
 payload = '''-- log('level has ' .. #menuItem.variants .. ' variants')'''
 position = "at"
@@ -221,6 +259,15 @@ times = 1
 match_indent = true
 pattern = '''log('sanitized artist "' .. menuItem.artist .. '" to "' .. sanitizedArtist .. '"')'''
 payload = '''-- log('sanitized artist "' .. menuItem.artist .. '" to "' .. sanitizedArtist .. '"')'''
+position = "at"
+target = "states/SongSelect.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''log('sanitized name "' .. itm.name .. '" to "' .. sanitizedName .. '"')'''
+payload = '''-- log('sanitized name "' .. itm.name .. '" to "' .. sanitizedName .. '"')'''
 position = "at"
 target = "states/SongSelect.lua"
 times = 1
