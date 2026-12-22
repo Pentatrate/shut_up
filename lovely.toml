@@ -35,7 +35,6 @@ pattern = '''print('*'''
 payload = '''-- removed print'''
 position = "at"
 target = "main.lua"
-times = 5
 
 [[patches]]
 [patches.pattern]
